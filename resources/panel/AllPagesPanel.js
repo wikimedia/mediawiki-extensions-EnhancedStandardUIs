@@ -12,6 +12,9 @@ ext.enhancedUI.panel.AllPagesPanel = function ( cfg ) {
 	ext.enhancedUI.panel.AllPagesPanel.super.apply( this, cfg );
 	this.mobileView = cfg.mobileView;
 	this.selectedNamespaceId = cfg.namespaceId;
+	this.createView = cfg.createView;
+	this.alternativeView = null;
+	this.alternativeMode = false;
 	this.store = new ext.enhancedUI.data.store.Store();
 	this.subpageStore = new ext.enhancedUI.data.store.Store();
 	this.rawData = [];
@@ -37,6 +40,15 @@ ext.enhancedUI.panel.AllPagesPanel.prototype.setupWidgets = function () {
 	this.$resultCounter = $( '<div>' ).attr( 'aria-live', 'polite' ).addClass( 'visually-hidden' );
 	this.$contentCnt.append( this.$resultCounter );
 	this.$element.append( this.$contentCnt );
+	this.$alternativeCnt = $( '<div>' ).hide();
+	this.modeSelect = new OO.ui.ButtonSelectWidget();
+	this.modeSelect.$element.attr( 'aria-label', mw.msg( 'enhanced-standard-uis-allpages-view' ) );
+	this.modeSelect.on( 'select', ( item ) => {
+		if ( item ) {
+			this.setAlternativeMode( item.getData() );
+		}
+	} );
+	this.$element.append( this.modeSelect.$element.hide(), this.$contentCnt, this.$alternativeCnt );
 };
 
 ext.enhancedUI.panel.AllPagesPanel.prototype.setupMenu = function () {
@@ -120,11 +132,64 @@ ext.enhancedUI.panel.AllPagesPanel.prototype.namespaceSelected = function ( nsId
 	if ( this.selectedNS === nsId ) {
 		return;
 	}
+	if ( this.alternativeView && this.alternativeView.isBusy() ) {
+		this.namespaceMenu.selectWidget.selectItemByData( this.selectedNS );
+		return;
+	}
+	if ( this.alternativeView ) {
+		this.alternativeView.dispose();
+	}
+	this.alternativeView = this.createView ? this.createView( nsId ) : null;
 	this.$treeCnt.children().remove();
 	this.showPlaceholder();
 	this.selectedNS = nsId;
 	this.updateUrlNamespace( nsId );
-	this.getPages();
+	this.modeSelect.clearItems();
+	if ( this.alternativeView ) {
+		this.modeSelect.addItems( [
+			new OO.ui.ButtonOptionWidget( { data: true, label: this.alternativeView.label } ),
+			new OO.ui.ButtonOptionWidget( {
+				data: false, label: mw.msg( 'enhanced-standard-uis-allpages-alphabetical' )
+			} )
+		] );
+		this.modeSelect.$element.show();
+		this.modeSelect.selectItemByData( true );
+	} else {
+		this.modeSelect.$element.hide();
+		this.setAlternativeMode( false );
+	}
+};
+
+/**
+ * Switches an optional namespace view without applying title filters to its data.
+ *
+ * @param {boolean} enabled Whether the optional view is selected
+ */
+ext.enhancedUI.panel.AllPagesPanel.prototype.setAlternativeMode = function ( enabled ) {
+	if ( this.alternativeView && this.alternativeView.isBusy() ) {
+		this.modeSelect.selectItemByData( this.alternativeMode );
+		return;
+	}
+	if ( this.alternativeView ) {
+		this.alternativeView.dispose();
+	}
+	this.alternativeMode = enabled;
+	this.$alternativeCnt.empty().toggle( enabled );
+	this.$contentCnt.toggle( !enabled );
+	// The optional view may take over the search box by offering a search( value, now ) method
+	this.searchWidget.setDisabled( enabled && !this.alternativeView.search );
+	if ( enabled ) {
+		this.alternativeView.mount( this.$alternativeCnt );
+		if ( this.alternativeView.search ) {
+			this.alternativeView.search( this.searchWidget.getValue(), true );
+		}
+	} else if ( this.selectedNS !== undefined ) {
+		if ( this.searchWidget.getValue() ) {
+			this.onFilterInput();
+		} else {
+			this.getPages();
+		}
+	}
 };
 
 ext.enhancedUI.panel.AllPagesPanel.prototype.updateUrlNamespace = function ( nsId ) {
@@ -142,6 +207,9 @@ ext.enhancedUI.panel.AllPagesPanel.prototype.updateRedirect = function ( redirec
 };
 
 ext.enhancedUI.panel.AllPagesPanel.prototype.getPages = function () {
+	if ( this.alternativeMode ) {
+		return;
+	}
 	this.store.loadNS( this.selectedNS ).done( ( data ) => {
 		this.setPages( data );
 	} );
@@ -199,6 +267,12 @@ ext.enhancedUI.panel.AllPagesPanel.prototype.updatePages = function () {
 };
 
 ext.enhancedUI.panel.AllPagesPanel.prototype.onFilterInput = function () {
+	if ( this.alternativeMode ) {
+		if ( this.alternativeView.search ) {
+			this.alternativeView.search( this.searchWidget.getValue() );
+		}
+		return;
+	}
 	this.showPlaceholder();
 	this.$treeCnt.children().remove();
 	this.searchWidget.$input.addClass( 'oo-ui-pendingElement-pending' );
