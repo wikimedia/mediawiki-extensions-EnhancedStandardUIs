@@ -259,6 +259,9 @@
 				"stylesheets/ext.enhancedUI.special.allpages.sm.css": { "media": "all and ( max-width: 767px )" }
 			},
 			"messages": [
+				"enhanced-standard-uis-allpages-alphabetical",
+				"enhanced-standard-uis-allpages-view",
+				"enhanced-standard-uis-allpages-initialization-error",
 				"enhanced-standard-uis-allpages-include-talk-ns",
 				"enhanced-standard-uis-allpages-include-non-content-ns",
 				"enhanced-standard-uis-allpages-include-redirect",
@@ -513,12 +516,24 @@
 		"localBasePath": "",
 		"remoteExtPath": "EnhancedStandardUIs",
 		"packageFiles": [
+			"tests/qunit/index.js",
 			"tests/qunit/Watchlist.test.js",
+			"tests/qunit/AllPagesPanel.test.js",
 			"resources/widget/provider/WatchlistItemProvider.js",
 			"resources/api/Api.js",
-			"resources/widget/WatchlistTab.js"
+			"resources/widget/WatchlistTab.js",
+			"resources/panel/AllPagesPanel.js",
+			"resources/widget/NamespacesMenu.js",
+			"resources/widget/NamespaceOptionWidget.js",
+			"resources/widget/IndexPaginator.js",
+			"resources/widget/PagePaginator.js",
+			"resources/data/PagesTree.js",
+			"resources/data/PagesTreeItem.js",
+			"resources/data/store/Store.js"
 		],
 		"dependencies": [
+			"ext.oOJSPlus.data",
+			"ext.mws.datastash",
 			"mediawiki.api",
 			"oojs-ui",
 			"oojs-ui-widgets",

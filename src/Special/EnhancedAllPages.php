@@ -25,6 +25,9 @@ class EnhancedAllPages extends OOJSTreeSpecialPage {
 	public function doExecute( $subPage ) {
 		$this->getOutput()->enableOOUI();
 
+		$config = [ 'modules' => [] ];
+		$this->getHookContainer()->run( 'EnhancedStandardUIsAllPagesConfig', [ &$config, $this->getContext() ] );
+		$this->getOutput()->addJsConfigVars( 'wgEnhancedAllPagesConfig', $config );
 		$this->getOutput()->addModules( 'ext.enhancedstandarduis.special.allpages' );
 		$modules = ExtensionRegistry::getInstance()->getAttribute(
 			'EnhancedStandardUIsAllPagesPluginModules'

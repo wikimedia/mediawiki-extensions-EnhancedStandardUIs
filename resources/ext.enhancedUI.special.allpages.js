@@ -10,10 +10,17 @@
 		if ( mw.util.getParamValue( 'namespace' ) ) {
 			namespaceId = parseInt( mw.util.getParamValue( 'namespace' ) );
 		}
-		const allPagesPanel = new ext.enhancedUI.panel.AllPagesPanel( {
-			mobileView: isMobile,
-			namespaceId: namespaceId
+		const config = Object.assign( {}, mw.config.get( 'wgEnhancedAllPagesConfig' ), {
+			mobileView: isMobile, namespaceId: namespaceId
 		} );
-		$allPagesCnt.append( allPagesPanel.$element );
+		mw.loader.using( config.modules || [] ).then( () => {
+			mw.hook( 'enhancedstandarduis.allpages.setup' ).fire( config );
+			const allPagesPanel = new ext.enhancedUI.panel.AllPagesPanel( config );
+			$allPagesCnt.append( allPagesPanel.$element );
+		} ).catch( ( error ) => {
+			mw.log.error( error );
+			$allPagesCnt.append( $( '<p>' ).attr( 'role', 'alert' )
+				.text( mw.msg( 'enhanced-standard-uis-allpages-initialization-error' ) ) );
+		} );
 	} );
 }( mediaWiki, jQuery ) );
