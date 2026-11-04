@@ -4,6 +4,7 @@
 			"Miriam Schlindwein"
 		]
 	},
+	"enhanced-standard-uis-allpages-load-error": "Explicit error for failed alphabetical, filtered or lazy-child result loads on EnhancedAllPages. Includes page reload recovery guidance.",
 	"enhanced-standard-uis-desc": "{{desc|name=EnhancedStandardUIs|url=https://www.mediawiki.org/wiki/Extension:EnhancedStandardUIs}}",
 	"enhanced-standard-uis-history-grid-header-revision-label": "Label for the version history grid column which contains the revision entry of a page",
 	"enhanced-standard-uis-history-grid-header-author-label": "Label for the version history grid column which contains the author of the revision",

@@ -45,6 +45,7 @@ ext.enhancedUI.data.PagesTreeItem.prototype.init = function () {
 	this.addRedirectIcon();
 	this.addPageInfo();
 	this.addWatchIcon();
+	mw.hook( 'enhancedstandarduis.allpages.item' ).fire( this, this.buttonCfg.result );
 };
 
 ext.enhancedUI.data.PagesTreeItem.prototype.addRedirectIcon = function () {

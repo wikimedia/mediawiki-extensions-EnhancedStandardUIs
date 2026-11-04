@@ -210,9 +210,9 @@ ext.enhancedUI.panel.AllPagesPanel.prototype.getPages = function () {
 	if ( this.alternativeMode ) {
 		return;
 	}
-	this.store.loadNS( this.selectedNS ).done( ( data ) => {
+	this.store.loadNS( this.selectedNS ).then( ( data ) => {
 		this.setPages( data );
-	} );
+	}, ( error ) => this.onLoadFailure( error ) );
 };
 
 ext.enhancedUI.panel.AllPagesPanel.prototype.setPages = function ( data ) {
@@ -277,10 +277,27 @@ ext.enhancedUI.panel.AllPagesPanel.prototype.onFilterInput = function () {
 	this.$treeCnt.children().remove();
 	this.searchWidget.$input.addClass( 'oo-ui-pendingElement-pending' );
 	const searchString = this.searchWidget.getValue();
-	this.store.loadPages( this.selectedNS, searchString ).done( ( data ) => {
+	this.store.loadPages( this.selectedNS, searchString ).then( ( data ) => {
 		this.setPages( data );
 		this.searchWidget.$input.removeClass( 'oo-ui-pendingElement-pending' );
-	} );
+	}, ( error ) => this.onLoadFailure( error ) );
+};
+
+/**
+ * Displays a failed result request explicitly, never retaining stale successful results.
+ *
+ * @param {Object} error Store request failure
+ */
+ext.enhancedUI.panel.AllPagesPanel.prototype.onLoadFailure = function ( error ) {
+	if ( error.type === 'abort' ) {
+		return;
+	}
+	mw.log.error( error );
+	this.hidePlaceholder();
+	this.searchWidget.$input.removeClass( 'oo-ui-pendingElement-pending' );
+	this.$resultCounter.empty();
+	this.$treeCnt.empty().append( $( '<p>' ).attr( 'role', 'alert' )
+		.text( mw.msg( 'enhanced-standard-uis-allpages-load-error' ) ) );
 };
 
 ext.enhancedUI.panel.AllPagesPanel.prototype.updateResults = function ( data ) {
