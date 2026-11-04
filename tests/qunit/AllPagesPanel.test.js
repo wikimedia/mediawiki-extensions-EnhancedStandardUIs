@@ -4,6 +4,53 @@ require( '../../resources/panel/AllPagesPanel.js' );
 
 QUnit.module( 'EnhancedAllPages optional namespace view' );
 
+QUnit.test( 'row preparation retains original result metadata for optional enrichment', ( assert ) => {
+	const result = {
+		id: 'Talk:Child', title: 'Child', prefixed: 'Talk:Child', url: '/wiki/Talk:Child',
+		leaf: true, exists: true, redirect: false, children: [],
+		subjectHierarchy: { items: [ { label: 'Child', url: '/wiki/Child' } ] }
+	};
+	const data = ext.enhancedUI.data.PagesTree.prototype.prepareData.call( { includeRedirect: true }, [ result ] );
+	assert.strictEqual( data[ 0 ].result, result );
+	assert.strictEqual( data[ 0 ].href, '/wiki/Talk:Child', 'Result destination is not the subject' );
+	let received;
+	const listener = ( widget, record ) => {
+		received = record;
+		assert.strictEqual( widget.labelWidget.$link.attr( 'href' ), '/wiki/Talk:Child' );
+	};
+	mw.hook( 'enhancedstandarduis.allpages.item' ).add( listener );
+	try {
+		const tree = new ext.enhancedUI.data.PagesTree( {
+			pages: [ result ], store: {}, includeRedirect: true, id: 'result-hook-test'
+		} );
+		tree.$element.appendTo( '#qunit-fixture' );
+		assert.strictEqual( received, result, 'Real rendered items expose the original result' );
+	} finally {
+		mw.hook( 'enhancedstandarduis.allpages.item' ).remove( listener );
+	}
+} );
+
+QUnit.test( 'failed result loads surface an alert and clear stale results and busy state', ( assert ) => {
+	const $input = $( '<input>' ).addClass( 'oo-ui-pendingElement-pending' );
+	const panel = {
+		hidePlaceholder: () => {},
+		searchWidget: { $input: $input },
+		$resultCounter: $( '<div>' ).text( 'Old count' ),
+		$treeCnt: $( '<div>' ).text( 'Stale successful result' )
+	};
+	const log = mw.log.error;
+	mw.log.error = () => {};
+	try {
+		ext.enhancedUI.panel.AllPagesPanel.prototype.onLoadFailure.call( panel, { status: 'error' } );
+		assert.strictEqual( panel.$treeCnt.find( '[role="alert"]' ).length, 1 );
+		assert.strictEqual( panel.$resultCounter.text(), '' );
+		assert.strictEqual( $input.attr( 'class' ), '' );
+		assert.false( panel.$treeCnt.text().includes( 'Stale successful result' ) );
+	} finally {
+		mw.log.error = log;
+	}
+} );
+
 QUnit.test( 'mode changes dispose the alternative and preserve alphabetical controls', ( assert ) => {
 	const prototype = ext.enhancedUI.panel.AllPagesPanel.prototype;
 	let mounts = 0;

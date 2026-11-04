@@ -80,7 +80,7 @@ ext.enhancedUI.data.PagesTree.prototype.expandNode = function ( name ) {
 		} );
 		node.$element.append( skeleton.$element );
 		node.$element.attr( 'aria-busy', true );
-		this.store.getSubpages( node.elementId ).done( ( result ) => {
+		this.store.getSubpages( node.elementId ).then( ( result ) => {
 			const $ul = $( '<ul>' ).addClass( 'tree-node-list' );
 			const data = this.prepareData( result );
 			const nodes = this.build( data, node.level + 1 );
@@ -101,6 +101,12 @@ ext.enhancedUI.data.PagesTree.prototype.expandNode = function ( name ) {
 			}
 			skeleton.hide();
 			node.$element.removeAttr( 'aria-busy' );
+		}, ( error ) => {
+			mw.log.error( error );
+			skeleton.hide();
+			node.$element.removeAttr( 'aria-busy' );
+			node.$element.append( $( '<p>' ).attr( 'role', 'alert' )
+				.text( mw.msg( 'enhanced-standard-uis-allpages-load-error' ) ) );
 		} );
 	} else {
 		$( $element ).show();
@@ -130,6 +136,7 @@ ext.enhancedUI.data.PagesTree.prototype.prepareData = function ( pages ) {
 		}
 
 		const entry = {
+			result: pages[ i ],
 			id: pages[ i ].id,
 			title: pages[ i ].prefixed,
 			name: pages[ i ].id,

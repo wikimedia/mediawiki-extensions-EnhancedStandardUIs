@@ -4,6 +4,7 @@
 			"Miriam Schlindwein"
 		]
 	},
+	"enhanced-standard-uis-allpages-load-error": "Pages could not be loaded. Reload the page to try again.",
 	"enhanced-standard-uis-desc": "Provides user interfaces for MediaWiki standard user interfaces",
 	"enhanced-standard-uis-history-grid-header-revision-label": "Revision",
 	"enhanced-standard-uis-history-grid-header-author-label": "Changed by",

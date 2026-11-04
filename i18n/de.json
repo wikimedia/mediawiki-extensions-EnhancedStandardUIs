@@ -8,6 +8,7 @@
 			"Vhoesl"
 		]
 	},
+	"enhanced-standard-uis-allpages-load-error": "Die Seiten konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
 	"enhanced-standard-uis-desc": "Stellt Benutzeroberflächen für die Standard-Benutzeroberflächen von MediaWiki zur Verfügung",
 	"enhanced-standard-uis-history-grid-header-revision-label": "Version",
 	"enhanced-standard-uis-history-grid-header-author-label": "Geändert von",
