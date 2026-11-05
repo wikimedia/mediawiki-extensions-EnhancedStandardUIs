@@ -30,9 +30,10 @@ ext.enhancedUI.panel.WatchlistPanel = function ( cfg ) {
 		framed: false,
 		autoFocus: false
 	} );
-	this.indexLayout.connect( this, { set: 'onTabSet' } );
 
 	this.setupTabs();
+	this.indexLayout.connect( this, { set: 'onTabSet' } );
+	$( window ).on( 'hashchange', this.onHashChange.bind( this ) );
 	this.$element.append(
 		this.makeHeader(),
 		this.makeSearch(),
@@ -91,8 +92,10 @@ ext.enhancedUI.panel.WatchlistPanel.prototype.setupTabs = function () {
 
 	this.indexLayout.addTabPanels( tabPanels );
 
-	if ( this.tabs.length ) {
-		this.tabs[ 0 ].ensureLoaded();
+	const initialTab = this.getTabFromHash() || this.tabs[ 0 ];
+	if ( initialTab ) {
+		this.indexLayout.setTabPanel( initialTab.getName() );
+		initialTab.ensureLoaded();
 	}
 
 	this.onFilter( this.searchWidget.getValue() );
@@ -119,8 +122,54 @@ ext.enhancedUI.panel.WatchlistPanel.prototype.resolveProviderClass = function ( 
 };
 
 ext.enhancedUI.panel.WatchlistPanel.prototype.onTabSet = function ( tabPanel ) {
-	if ( tabPanel && typeof tabPanel.ensureLoaded === 'function' ) {
+	if ( !tabPanel ) {
+		return;
+	}
+	if ( typeof tabPanel.ensureLoaded === 'function' ) {
 		tabPanel.ensureLoaded();
+	}
+	this.updateHash( tabPanel.getName() );
+};
+
+/**
+ * The selected tab is kept in the URL hash (e.g. `#books`), so that a reload or a shared
+ * link opens the same tab.
+ *
+ * @return {ext.enhancedUI.widget.WatchlistTab|null} Tab named by the hash, if any
+ */
+ext.enhancedUI.panel.WatchlistPanel.prototype.getTabFromHash = function () {
+	let name;
+	try {
+		name = decodeURIComponent( location.hash.slice( 1 ) );
+	} catch ( e ) {
+		return null;
+	}
+	return this.tabs.find( ( tab ) => tab.getName() === name ) || null;
+};
+
+/**
+ * Uses replaceState rather than assigning location.hash: switching tabs should neither add
+ * a history entry per click nor scroll to an element that happens to carry that id.
+ *
+ * @param {string} name
+ */
+ext.enhancedUI.panel.WatchlistPanel.prototype.updateHash = function ( name ) {
+	const hash = '#' + encodeURIComponent( name );
+	if ( location.hash === hash ) {
+		return;
+	}
+	const url = new URL( location.href );
+	url.hash = hash;
+	history.replaceState( history.state, '', url.toString() );
+};
+
+/**
+ * Follow a hash edited by hand in the address bar.
+ */
+ext.enhancedUI.panel.WatchlistPanel.prototype.onHashChange = function () {
+	const tab = this.getTabFromHash();
+	if ( tab && tab !== this.indexLayout.getCurrentTabPanel() ) {
+		this.indexLayout.setTabPanel( tab.getName() );
 	}
 };
 
