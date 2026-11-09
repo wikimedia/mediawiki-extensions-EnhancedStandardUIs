@@ -17,13 +17,12 @@
 	width: 50px;
 }
 
-.enhanced-ui-allpages-panel-menu + .enhanced-ui-allpages-panel-content {
+.enhanced-ui-allpages-panel-menu + .enhanced-ui-allpages-panel-main {
 	display: none;
 }
 
-.enhanced-ui-allpages-panel-menu.collapsed + .enhanced-ui-allpages-panel-content {
-	width: 100%;
-	display: flex;
+.enhanced-ui-allpages-panel-menu.collapsed + .enhanced-ui-allpages-panel-main {
+	display: block;
 }
 
 .enhanced-ui-allpages-panel-menu.collapsed > div {

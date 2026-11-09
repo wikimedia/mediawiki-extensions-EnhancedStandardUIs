@@ -4,6 +4,24 @@ require( '../../resources/panel/AllPagesPanel.js' );
 
 QUnit.module( 'EnhancedAllPages optional namespace view' );
 
+QUnit.test( 'view buttons share the page-content column above both views', ( assert ) => {
+	const panel = {
+		$element: $( '<div>' ).appendTo( '#qunit-fixture' ),
+		setupMenu: function () {
+			this.$element.append( $( '<div>' ).addClass( 'enhanced-ui-allpages-panel-menu' ) );
+		},
+		setupIndex: () => {},
+		setupTree: () => {},
+		setupPaginator: () => {}
+	};
+	ext.enhancedUI.panel.AllPagesPanel.prototype.setupWidgets.call( panel );
+	const $main = panel.$element.children( '.enhanced-ui-allpages-panel-main' );
+	assert.strictEqual( panel.$element.children().length, 2, 'Only namespace and content columns remain' );
+	assert.strictEqual( $main.children()[ 0 ], panel.modeSelect.$element[ 0 ], 'View controls lead the column' );
+	assert.strictEqual( $main.children()[ 1 ], panel.$contentCnt[ 0 ], 'Alphabetical results follow' );
+	assert.strictEqual( $main.children()[ 2 ], panel.$alternativeCnt[ 0 ], 'Alternative views use the same column' );
+} );
+
 QUnit.test( 'row preparation retains original result metadata for optional enrichment', ( assert ) => {
 	const result = {
 		id: 'Talk:Child', title: 'Child', prefixed: 'Talk:Child', url: '/wiki/Talk:Child',

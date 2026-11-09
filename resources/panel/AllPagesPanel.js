@@ -39,16 +39,18 @@ ext.enhancedUI.panel.AllPagesPanel.prototype.setupWidgets = function () {
 	this.setupPaginator();
 	this.$resultCounter = $( '<div>' ).attr( 'aria-live', 'polite' ).addClass( 'visually-hidden' );
 	this.$contentCnt.append( this.$resultCounter );
-	this.$element.append( this.$contentCnt );
 	this.$alternativeCnt = $( '<div>' ).hide();
 	this.modeSelect = new OO.ui.ButtonSelectWidget();
+	this.modeSelect.$element.addClass( 'enhanced-ui-allpages-panel-view-select' );
 	this.modeSelect.$element.attr( 'aria-label', mw.msg( 'enhanced-standard-uis-allpages-view' ) );
 	this.modeSelect.on( 'select', ( item ) => {
 		if ( item ) {
 			this.setAlternativeMode( item.getData() );
 		}
 	} );
-	this.$element.append( this.modeSelect.$element.hide(), this.$contentCnt, this.$alternativeCnt );
+	this.$element.append( $( '<div>' ).addClass( 'enhanced-ui-allpages-panel-main' ).append(
+		this.modeSelect.$element.hide(), this.$contentCnt, this.$alternativeCnt
+	) );
 };
 
 ext.enhancedUI.panel.AllPagesPanel.prototype.setupMenu = function () {
