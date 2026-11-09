@@ -14,8 +14,20 @@
 	border-right: 1px solid #a2a9b1;
 }
 
+.enhanced-ui-allpages-panel-main {
+	flex: 1;
+	min-width: 0;
+}
+
+.enhanced-ui-allpages-panel-view-select {
+	max-width: 100%;
+	margin-bottom: 1rem;
+	white-space: normal;
+}
+
 .enhanced-ui-allpages-panel-content {
-	width: 70%;
+	position: relative;
+	width: 100%;
 	display: flex;
 }
 
