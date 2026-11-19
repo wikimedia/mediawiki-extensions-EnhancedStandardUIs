@@ -179,17 +179,16 @@ ext.enhancedUI.widget.FilelistGrid.prototype.setItems = function ( data ) {
 
 ext.enhancedUI.widget.FilelistGrid.prototype.applyPreviewA11y = function () {
 	this.$wrapper
-		.find( '.oojsplus-data-gridWidget-cell[data-field="preview"] img.oojsplus-image' )
+		.find( '.oojsplus-data-gridWidget-cell[data-field="preview"] .oojsplus-image-button' )
 		.each( function () {
-			const $image = $( this );
-			const fileName = $image.attr( 'alt' ) || '';
+			const $button = $( this );
+			const fileName = $button.find( 'img.oojsplus-image' ).attr( 'alt' ) || '';
 			const ariaLabel = mw.message(
 				'enhanced-standard-uis-filelist-grid-preview-control-aria-label',
 				fileName
 			).text();
 
-			$image.attr( {
-				role: 'button',
+			$button.attr( {
 				'aria-haspopup': 'dialog',
 				'aria-label': ariaLabel
 			} );
