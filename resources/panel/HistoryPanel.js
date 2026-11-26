@@ -214,6 +214,15 @@ ext.enhancedUI.panel.HistoryPanel.prototype.setupGridConfig = function () {
 	};
 
 	mw.hook( 'enhanced.versionhistory' ).fire( gridCfg );
+
+	// Sort action columns at the end of gridCfg
+	gridCfg.columns = Object.keys( gridCfg.columns ).sort( ( a, b ) => Number( gridCfg.columns[ a ].type === 'action' ) -
+		Number( gridCfg.columns[ b ].type === 'action' )
+	).reduce( ( columns, key ) => {
+		columns[ key ] = gridCfg.columns[ key ];
+		return columns;
+	}, {} );
+
 	const hasHistoryData = this.historyData.length > 0;
 	const firstEntry = hasHistoryData ? this.historyData[ 0 ] : null;
 
