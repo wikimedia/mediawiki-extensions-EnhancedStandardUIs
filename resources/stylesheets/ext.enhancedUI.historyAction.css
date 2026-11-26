@@ -7,6 +7,17 @@
 	opacity: 1;
 }
 
+#enhanced-history-cnt table,
+#enhanced-history-cnt table label {
+	font-size: var( --font-size-small, 0.875rem );
+}
+
+/* Prevent scaling user image - ERM51748 */
+#enhanced-history-cnt .user-cell .user-image img {
+	width: 32px;
+	height: 32px;
+}
+
 #enhanced-history-cnt .oojsplus-data-gridWidget-column-header[ data-field='undo' ] {
 	/* oojs style is added with important */
 	border-right: 0 !important;
