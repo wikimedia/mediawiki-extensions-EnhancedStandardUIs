@@ -114,7 +114,7 @@
 	"enhanced-standard-uis-watchlist-clear-confirm-action": "모두 지우기",
 	"enhanced-standard-uis-watchlist-remove-tooltip": "주시문서 목록에서 제거",
 	"enhanced-standard-uis-watchlist-retry": "다시 시도",
-	"enhanced-standard-uis-watchlist-main-namespace-label": "일반",
+	"enhanced-standard-uis-watchlist-main-namespace-label": "(일반)",
 	"enhanced-standard-uis-watchlist-section-expand-label": "이 문단 펼치기",
 	"enhanced-standard-uis-watchlist-section-collapse-label": "이 문단 접기",
 	"enhanced-standard-uis-history-grid-header-edit-type-label": "편집 유형",

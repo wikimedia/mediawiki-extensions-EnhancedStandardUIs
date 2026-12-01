@@ -142,5 +142,6 @@
 	"enhanced-standard-uis-watchlist-empty-hint-pages": "Engade páxinas desde «[$1 Todas as páxinas]».",
 	"enhanced-standard-uis-watchlist-empty-hint-categories": "Engade categorías desde «[$1 Todas as páxinas]».",
 	"enhanced-standard-uis-watchlist-empty-hint-books": "Engade libros desde «[$1 Libros]».",
-	"enhanced-standard-uis-watchlist-empty-hint-namespaces": "Engade espazos de nomes desde «[$1 Todas as páxinas]»."
+	"enhanced-standard-uis-watchlist-empty-hint-namespaces": "Engade espazos de nomes desde «[$1 Todas as páxinas]».",
+	"enhanced-standard-uis-watchlist-empty-tab-hint": "[$2 Atopa elementos para engadilos á túa lista de vixilancia]"
 }
