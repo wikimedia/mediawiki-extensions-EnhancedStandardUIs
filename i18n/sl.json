@@ -27,12 +27,12 @@
 	"enhanced-standard-uis-allpages-redirect-title": "Preusmeritev",
 	"enhanced-standard-uis-allpages-redirect-label": "$1 (preusmeritev)",
 	"enhanced-standard-uis-allpages-untitled": "Brez naslova",
+	"enhanced-standard-uis-watchlist-main-namespace-label": "(Glavno)",
 	"enhanced-standard-uis-watchlist-clear-error": "Vseh opazovanih predmetov ni bilo mogoče odstraniti. Poskusite znova.",
 	"enhanced-standard-uis-watchlist-unwatch-tooltip": "Odopazuj »$1«",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-pages": "Strani lahko opazujete neposredno iz [$1 seznama vseh strani].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-categories": "Kategorije lahko opazujete neposredno iz [$1 seznama vseh kategorij].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-books": "Knjige lahko opazujete neposredno s [$1 seznama vseh knjig].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-namespaces": "Imenske prostore lahko opazujete s seznama imenskih prostorov na [$1 Vseh straneh].",
-	"enhanced-standard-uis-watchlist-main-namespace-label": "(Glavno)",
 	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "$1 ni bilo mogoče odstraniti z vašega nadzornega seznama"
 }
