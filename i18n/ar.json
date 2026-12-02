@@ -120,8 +120,6 @@
 	"enhanced-standard-uis-watchlist-load-error": "تعذر تحميل العناصر التي تمت مراقبتها.",
 	"enhanced-standard-uis-watchlist-retry": "حاول ثانية",
 	"enhanced-standard-uis-watchlist-main-namespace-label": "رئيسي",
-	"enhanced-standard-uis-watchlist-section-expand-label": "قم بتوسيع هذا القسم",
-	"enhanced-standard-uis-watchlist-section-collapse-label": "طي هذا القسم",
 	"enhanced-standard-uis-allpages-exclude-namespaces-label": "استبعاد مساحات الأسماء من \"جميع الصفحات\"",
 	"enhanced-standard-uis-history-grid-header-edit-type-label": "نوع التحرير",
 	"enhanced-standard-uis-history-grid-edittype-minor-label": "تعديل طفيف",
