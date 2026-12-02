@@ -144,7 +144,7 @@
 	"enhanced-standard-uis-watchlist-no-results": "未找到符合搜索条件的项。",
 	"enhanced-standard-uis-watchlist-load-error": "无法加载已监视的项。",
 	"enhanced-standard-uis-watchlist-retry": "重试",
-	"enhanced-standard-uis-watchlist-main-namespace-label": "主",
+	"enhanced-standard-uis-watchlist-main-namespace-label": "（主）",
 	"enhanced-standard-uis-watchlist-section-expand-label": "展开此章节",
 	"enhanced-standard-uis-watchlist-section-collapse-label": "折叠此章节",
 	"enhanced-standard-uis-allpages-exclude-namespaces-label": "从“所有页面”中排除命名空间",
@@ -152,5 +152,11 @@
 	"enhanced-standard-uis-history-grid-edittype-minor-label": "小编辑",
 	"enhanced-standard-uis-history-grid-edittype-major-label": "大编辑",
 	"enhanced-standard-uis-watchlist-clear-error": "未能移除所有已监视的项。请稍后重试。",
-	"enhanced-standard-uis-watchlist-empty-tab-hint": "[$2 查找要添加到您监视列表中的项]"
+	"enhanced-standard-uis-watchlist-empty-tab-hint": "[$2 查找要添加到您监视列表中的项]",
+	"enhanced-standard-uis-watchlist-unwatch-tooltip": "取消监视“$1”",
+	"enhanced-standard-uis-watchlist-empty-tab-hint-pages": "您可以直接从[$1 所有页面列表]监视页面。",
+	"enhanced-standard-uis-watchlist-empty-tab-hint-categories": "您可以直接从[$1 所有分类列表]监视分类。",
+	"enhanced-standard-uis-watchlist-empty-tab-hint-books": "您可以直接从[$1 所有书籍列表]监视书籍。",
+	"enhanced-standard-uis-watchlist-empty-tab-hint-namespaces": "您可以从[$1 所有页面]的命名空间列表监视命名空间。",
+	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "无法从您的监视列表移除$1"
 }
