@@ -140,12 +140,19 @@
 	"enhanced-standard-uis-watchlist-no-results": "Non hai ningún elemento que coincida coa túa busca.",
 	"enhanced-standard-uis-watchlist-load-error": "Non se puideron cargar os elementos vixiados.",
 	"enhanced-standard-uis-watchlist-retry": "Intentar de novo",
-	"enhanced-standard-uis-watchlist-main-namespace-label": "Principal",
+	"enhanced-standard-uis-watchlist-main-namespace-label": "(Principal)",
 	"enhanced-standard-uis-watchlist-section-expand-label": "Despregar esta sección",
 	"enhanced-standard-uis-watchlist-section-collapse-label": "Encartar esta sección",
 	"enhanced-standard-uis-allpages-exclude-namespaces-label": "Excluír os espazos de nomes de «Todas as páxinas»",
 	"enhanced-standard-uis-history-grid-header-edit-type-label": "Tipo de edición",
 	"enhanced-standard-uis-history-grid-edittype-minor-label": "Edición pequena",
 	"enhanced-standard-uis-history-grid-edittype-major-label": "Edición grande",
-	"enhanced-standard-uis-watchlist-empty-tab-hint": "[$2 Atopa elementos para engadilos á túa lista de vixilancia]"
+	"enhanced-standard-uis-watchlist-empty-tab-hint": "[$2 Atopa elementos para engadilos á túa lista de vixilancia]",
+	"enhanced-standard-uis-watchlist-clear-error": "Non se puideron eliminar todos os elementos vixiados. Inténtao de novo.",
+	"enhanced-standard-uis-watchlist-unwatch-tooltip": "Deixar de vixiar «$1»",
+	"enhanced-standard-uis-watchlist-empty-tab-hint-pages": "Podes vixiar as páxinas directamente desde a [$1 lista de todas as páxinas].",
+	"enhanced-standard-uis-watchlist-empty-tab-hint-categories": "Podes vixiar as categorías directamente desde a [$1 lista de todas as categorías].",
+	"enhanced-standard-uis-watchlist-empty-tab-hint-books": "Podes vixiar os libros directamente desde a [$1 lista de todos os libros].",
+	"enhanced-standard-uis-watchlist-empty-tab-hint-namespaces": "Podes vixiar os espazos de nomes directamente desde a [$1 lista de todos os espazos de nomes].",
+	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "«$1» non se puido eliminar da túa lista de vixilancia"
 }
