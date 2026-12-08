@@ -99,6 +99,10 @@ ext.enhancedUI.panel.PreferencesPanel.prototype.createPages = function () {
 	this.bookletLayout.addPages( this.prefPages );
 };
 
+ext.enhancedUI.panel.PreferencesPanel.prototype.getInitialPrefValue = function ( pref ) {
+	return mw.user.options.get( pref );
+};
+
 ext.enhancedUI.panel.PreferencesPanel.prototype.setupToolbar = function () {
 	this.toolbar = new OOJSPlus.ui.toolbar.ManagerToolbar( {
 		saveable: true,
@@ -190,16 +194,123 @@ ext.enhancedUI.panel.PreferencesPanel.prototype.mobileSetup = function () {
 	this.$content.append( mobileDropdownField.$element );
 };
 
-ext.enhancedUI.panel.PreferencesPanel.prototype.addPrefForSave = function ( page, pref, value ) {
-	this.changedPrefs[ pref ] = value;
+ext.enhancedUI.panel.PreferencesPanel.prototype.prefValuesMatch = function ( pref, a, b ) {
+	const parseStructuredString = ( value ) => {
+		if ( typeof value !== 'string' || !/^\s*[[{]/.test( value ) ) {
+			return value;
+		}
+		try {
+			return JSON.parse( value );
+		} catch ( error ) {
+			return value;
+		}
+	};
 
-	if ( !this.activePages.includes( page ) ) {
-		this.activePages.push( page );
-		page.markActive();
+	a = parseStructuredString( a );
+	b = parseStructuredString( b );
+
+	const equal = ( left, right ) => {
+		if ( ( left === null && typeof right === 'boolean' ) ||
+			( right === null && typeof left === 'boolean' ) ) {
+			return ( left === false || right === false );
+		}
+		const boolLike = ( value ) => {
+			if ( value === true || value === 1 || value === '1' || value === 'true' ) {
+				return true;
+			}
+			if ( value === false || value === 0 || value === '0' || value === 'false' ) {
+				return false;
+			}
+			return null;
+		};
+
+		if ( typeof left === 'boolean' || typeof right === 'boolean' ) {
+			const leftBool = boolLike( left );
+			const rightBool = boolLike( right );
+			if ( leftBool !== null && rightBool !== null ) {
+				return leftBool === rightBool;
+			}
+		}
+
+		if ( typeof left === 'number' && typeof right === 'string' && right.trim() !== '' ) {
+			return Number.isFinite( Number( right ) ) && left === Number( right );
+		}
+		if ( typeof right === 'number' && typeof left === 'string' && left.trim() !== '' ) {
+			return Number.isFinite( Number( left ) ) && right === Number( left );
+		}
+
+		if ( Array.isArray( left ) || Array.isArray( right ) ) {
+			return Array.isArray( left ) && Array.isArray( right ) &&
+				left.length === right.length &&
+				left.every( ( item, index ) => equal( item, right[ index ] ) );
+		}
+
+		if ( left && right && typeof left === 'object' && typeof right === 'object' ) {
+			const leftKeys = Object.keys( left ).sort();
+			const rightKeys = Object.keys( right ).sort();
+
+			return leftKeys.length === rightKeys.length &&
+				leftKeys.every( ( key, index ) => key === rightKeys[ index ] &&
+					equal( left[ key ], right[ key ] )
+				);
+		}
+
+		return left === right;
+	};
+
+	if ( pref === 'ext-notification-subscriptions-watchlist' ) {
+		if (
+			a &&
+			Array.isArray( a.subscriptions ) &&
+			a.subscriptions.length === 0 &&
+			b &&
+			b.subscriptions &&
+			!Array.isArray( b.subscriptions )
+		) {
+			a.subscriptions = Object.fromEntries(
+				Object.keys( b.subscriptions ).map( ( key ) => [ key, true ] )
+			);
+		} else if (
+			b &&
+			Array.isArray( b.subscriptions ) &&
+			b.subscriptions.length === 0 &&
+			a &&
+			a.subscriptions &&
+			!Array.isArray( a.subscriptions )
+		) {
+			b.subscriptions = Object.fromEntries(
+				Object.keys( a.subscriptions ).map( ( key ) => [ key, true ] )
+			);
+		}
 	}
-	if ( this.saveTool.isDisabled() ) {
-		this.saveTool.setDisabled( false );
-		this.activateLeaveWarning();
+
+	return equal( a, b );
+};
+
+ext.enhancedUI.panel.PreferencesPanel.prototype.addPrefForSave = function ( page, pref, value ) {
+	const initialValue = this.getInitialPrefValue( pref );
+	const isReverted = this.prefValuesMatch( pref, initialValue, value );
+
+	if ( isReverted ) {
+		delete this.changedPrefs[ pref ];
+	} else {
+		this.changedPrefs[ pref ] = value;
+	}
+
+	const hasAnyChanges = Object.keys( this.changedPrefs ).length > 0;
+
+	if ( hasAnyChanges ) {
+		if ( !this.activePages.includes( page ) ) {
+			this.activePages.push( page );
+			page.markActive();
+		}
+		if ( this.saveTool.isDisabled() ) {
+			this.saveTool.setDisabled( false );
+			this.activateLeaveWarning();
+		}
+	} else if ( !this.saveTool.isDisabled() ) {
+		this.saveTool.setDisabled( true );
+		this.deactivateLeaveWarning();
 	}
 };
 
