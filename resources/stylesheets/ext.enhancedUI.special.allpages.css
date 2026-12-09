@@ -207,9 +207,9 @@
 }
 
 .enhanced-pages-tree .tree-node-list:has( > li:nth-child( 6 ) ) {
-	columns: 2 var( --col-width );
+	columns: 2;
 	column-gap: var( --col-gap );
-	max-width: calc( 2 * var( --col-width ) + var( --col-gap ) );
+	max-width: 100%;
 }
 
 .enhanced-pages-tree .tree-node-list > li {
