@@ -4,6 +4,7 @@
 			"AhmedG612"
 		]
 	},
+	"enhanced-standard-uis-allpages-load-error": "Bogagga lama soo rari karin. Dib u soo rar bogga si aad mar kale isugu daydo.",
 	"enhanced-standard-uis-desc": "Waxay bixisaa is dhexgallada isticmaalaha ee is dhexgallada isticmaalaha caadiga ah ee MediaWiki",
 	"enhanced-standard-uis-history-grid-header-revision-label": "Dib u eegis",
 	"enhanced-standard-uis-history-grid-header-author-label": "Waxaa beddelay",
@@ -15,6 +16,9 @@
 	"enhanced-standard-uis-history-compare-tool-title": "Isbarbar dhig noocyada",
 	"enhanced-standard-uis-history-grid-header-diff-label": "Farqiga",
 	"enhancedallpages": "Dhamaan bogagga",
+	"enhanced-standard-uis-allpages-alphabetical": "Alifbeeto ahaan",
+	"enhanced-standard-uis-allpages-view": "Eeg",
+	"enhanced-standard-uis-allpages-initialization-error": "Dhammaan bogagga lama bilaabi karin. Dib u soo rar bogga si aad mar kale isugu daydo.",
 	"enhanced-standard-uis-allpages-include-talk-ns": "Muuji meel magacyada wadahadalka",
 	"enhanced-standard-uis-allpages-include-non-content-ns": "Muuji meelaha magacyada aan ka koobnayn nuxurka",
 	"enhanced-standard-uis-allpages-include-redirect": "Muuji sii toosinta",
