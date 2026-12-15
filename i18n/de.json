@@ -142,5 +142,9 @@
 	"enhanced-standard-uis-watchlist-empty-tab-hint-pages": "{{#FORMAL:Du kannst|Sie können}} Seiten direkt von der [$1 Liste aller Seiten] beobachten.",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-categories": "{{#FORMAL:Du kannst|Sie können}} Kategorien direkt von der [$1 Liste aller Kategorien] beobachten.",
 	"enhanced-standard-uis-watchlist-main-namespace-label": "(Seiten)",
-	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "$1 konnte nicht aus {{#FORMAL:deiner|Ihrer}} Beobachtungsliste entfernt werden"
+	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "$1 konnte nicht aus {{#FORMAL:deiner|Ihrer}} Beobachtungsliste entfernt werden",
+	"enhanced-standard-uis-allpages-load-error": "Die Seiten konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
+	"enhanced-standard-uis-allpages-alphabetical": "Alphabetisch",
+	"enhanced-standard-uis-allpages-view": "Ansicht",
+	"enhanced-standard-uis-allpages-initialization-error": "Die Seitenübersicht konnte nicht initialisiert werden. Lade die Seite erneut, um es noch einmal zu versuchen."
 }

@@ -150,5 +150,9 @@
 	"enhanced-standard-uis-watchlist-empty-tab-hint-categories": "You can watch categories directly from the [$1 list of all categories].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-books": "You can watch books directly from the [$1 list of all books].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-namespaces": "You can watch namespaces from the namespace list on [$1 All pages].",
-	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "$1 could not be removed from your watchlist"
+	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "$1 could not be removed from your watchlist",
+	"enhanced-standard-uis-allpages-load-error": "Pages could not be loaded. Reload the page to try again.",
+	"enhanced-standard-uis-allpages-alphabetical": "Alphabetical",
+	"enhanced-standard-uis-allpages-view": "View",
+	"enhanced-standard-uis-allpages-initialization-error": "All pages could not be initialized. Reload the page to try again."
 }
