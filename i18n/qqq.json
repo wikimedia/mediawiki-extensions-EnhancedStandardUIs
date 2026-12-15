@@ -153,5 +153,9 @@
 	"enhanced-standard-uis-watchlist-empty-tab-hint-categories": "Hint below {{msg-mw|enhanced-standard-uis-watchlist-empty-tab-categories}}. Parameters:\n* $1 - URL of Special:AllPages, filtered to the Category namespace\n\n\"All pages\" is the name of {{msg-mw|allpages}}",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-books": "Hint below {{msg-mw|enhanced-standard-uis-watchlist-empty-tab-books}}. Parameters:\n* $1 - URL of Special:Books",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-namespaces": "Hint below {{msg-mw|enhanced-standard-uis-watchlist-empty-tab-namespaces}}. Parameters:\n* $1 - URL of Special:AllPages\n\n\"All pages\" is the name of {{msg-mw|allpages}}",
-	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "Toast notification label if unwatch action failed\nParameters:\n* - $1: page name"
+	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "Toast notification label if unwatch action failed\nParameters:\n* - $1: page name",
+	"enhanced-standard-uis-allpages-load-error": "Explicit error for failed alphabetical, filtered or lazy-child result loads on EnhancedAllPages. Includes page reload recovery guidance.",
+	"enhanced-standard-uis-allpages-alphabetical": "Explicit title-based recovery mode label alongside an optional namespace view.",
+	"enhanced-standard-uis-allpages-view": "Accessible name of the AllPages view selector.",
+	"enhanced-standard-uis-allpages-initialization-error": "Error shown instead of silently constructing a standard view when an optional adapter fails to load or panel construction fails."
 }
