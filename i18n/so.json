@@ -150,5 +150,9 @@
 	"enhanced-standard-uis-watchlist-empty-tab-hint-categories": "Waxaad si toos ah ula socon kartaa qaybaha adigoo adeegsanaya [$1 liiska dhammaan qaybaha].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-books": "Waxaad si toos ah uga daawan kartaa buugaagta [$1 liiska dhammaan buugaagta].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-namespaces": "Waxaad la socon kartaa meel magacyada adigoo adeegsanaya liiska meel magacyada ee ku jira [$1 Dhammaan bogagga].",
-	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "$1 lagama saari karin liiskaaga la socodka"
+	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "$1 lagama saari karin liiskaaga la socodka",
+	"enhanced-standard-uis-allpages-load-error": "Bogagga lama soo rari karin. Dib u soo rar bogga si aad mar kale isugu daydo.",
+	"enhanced-standard-uis-allpages-alphabetical": "Alifbeeto ahaan",
+	"enhanced-standard-uis-allpages-view": "Eeg",
+	"enhanced-standard-uis-allpages-initialization-error": "Dhammaan bogagga lama bilaabi karin. Dib u soo rar bogga si aad mar kale isugu daydo."
 }

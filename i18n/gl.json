@@ -143,5 +143,8 @@
 	"enhanced-standard-uis-watchlist-empty-tab-hint-categories": "Podes vixiar as categorías directamente desde a [$1 lista de todas as categorías].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-books": "Podes vixiar os libros directamente desde a [$1 lista de todos os libros].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-namespaces": "Podes vixiar os espazos de nomes directamente desde a [$1 lista de todos os espazos de nomes].",
-	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "«$1» non se puido eliminar da túa lista de vixilancia"
+	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "«$1» non se puido eliminar da túa lista de vixilancia",
+	"enhanced-standard-uis-allpages-alphabetical": "Alfabética",
+	"enhanced-standard-uis-allpages-view": "Ver",
+	"enhanced-standard-uis-allpages-initialization-error": "Non se puideron inicializar todas as páxinas. Recarga a páxina para intentalo de novo."
 }
