@@ -8,6 +8,7 @@
 			"沈澄心"
 		]
 	},
+	"enhanced-standard-uis-allpages-load-error": "无法加载页面。请重新加载页面以重试。",
 	"enhanced-standard-uis-desc": "为MediaWiki标准用户界面提供用户界面",
 	"enhanced-standard-uis-history-grid-header-revision-label": "修订版本",
 	"enhanced-standard-uis-history-grid-header-author-label": "更改由",
@@ -19,6 +20,9 @@
 	"enhanced-standard-uis-history-compare-tool-title": "对比修订",
 	"enhanced-standard-uis-history-grid-header-diff-label": "差异",
 	"enhancedallpages": "所有页面",
+	"enhanced-standard-uis-allpages-alphabetical": "按字母顺序",
+	"enhanced-standard-uis-allpages-view": "查看",
+	"enhanced-standard-uis-allpages-initialization-error": "无法初始化所有页面。请重新加载页面以重试。",
 	"enhanced-standard-uis-allpages-include-talk-ns": "显示讨论命名空间",
 	"enhanced-standard-uis-allpages-include-non-content-ns": "显示非内容命名空间",
 	"enhanced-standard-uis-allpages-include-redirect": "显示重定向",

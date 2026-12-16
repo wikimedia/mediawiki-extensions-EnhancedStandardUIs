@@ -4,6 +4,7 @@
 			"Toliño"
 		]
 	},
+	"enhanced-standard-uis-allpages-load-error": "Non se puideron cargar as páxinas. Recarga a páxina para intentalo de novo.",
 	"enhanced-standard-uis-desc": "Ofrece interfaces de usuario para as interfaces de usuario estándar de MediaWiki",
 	"enhanced-standard-uis-history-grid-header-revision-label": "Revisión",
 	"enhanced-standard-uis-history-grid-header-author-label": "Modificado por",

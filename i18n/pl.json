@@ -4,6 +4,7 @@
 			"PanWor"
 		]
 	},
+	"enhanced-standard-uis-allpages-load-error": "Nie udało się wczytać stron. Odśwież stronę, aby spróbować ponownie.",
 	"enhanced-standard-uis-desc": "Zapewnia interfejsy dla standardowych interfejsów MediaWiki",
 	"enhanced-standard-uis-history-grid-header-revision-label": "Wersja",
 	"enhanced-standard-uis-history-grid-header-author-label": "Zmienione przez",
