@@ -145,5 +145,8 @@
 	"enhanced-standard-uis-watchlist-empty-tab-hint-categories": "Możesz obserwować kategorie bezpośrednio z [$1 listy wszystkich kategorii].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-books": "Możesz obserwować książki bezpośrednio z [$1 listy wszystkich książek].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-namespaces": "Możesz obserwować przestrzenie nazw z listy przestrzeni nazw na stronie [$1 wszystkich stron].",
-	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "Nie udało się usunąć „$1” z Twojej listy obserwowanych"
+	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "Nie udało się usunąć „$1” z Twojej listy obserwowanych",
+	"enhanced-standard-uis-allpages-alphabetical": "Alfabetycznie",
+	"enhanced-standard-uis-allpages-view": "Widok",
+	"enhanced-standard-uis-allpages-initialization-error": "Nie udało się zainicjować wszystkich stron. Odśwież stronę, aby spróbować ponownie."
 }

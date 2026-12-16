@@ -34,5 +34,8 @@
 	"enhanced-standard-uis-watchlist-empty-tab-hint-categories": "Kategorije lahko opazujete neposredno iz [$1 seznama vseh kategorij].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-books": "Knjige lahko opazujete neposredno s [$1 seznama vseh knjig].",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-namespaces": "Imenske prostore lahko opazujete s seznama imenskih prostorov na [$1 Vseh straneh].",
-	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "$1 ni bilo mogoče odstraniti z vašega nadzornega seznama"
+	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "$1 ni bilo mogoče odstraniti z vašega nadzornega seznama",
+	"enhanced-standard-uis-allpages-alphabetical": "Abecedno",
+	"enhanced-standard-uis-allpages-view": "Ogled",
+	"enhanced-standard-uis-allpages-initialization-error": "Vseh strani ni bilo mogoče inicializiratil. Ponovno naložite stran in poskusite znova."
 }
