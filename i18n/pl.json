@@ -148,5 +148,6 @@
 	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "Nie udało się usunąć „$1” z Twojej listy obserwowanych",
 	"enhanced-standard-uis-allpages-alphabetical": "Alfabetycznie",
 	"enhanced-standard-uis-allpages-view": "Widok",
-	"enhanced-standard-uis-allpages-initialization-error": "Nie udało się zainicjować wszystkich stron. Odśwież stronę, aby spróbować ponownie."
+	"enhanced-standard-uis-allpages-initialization-error": "Nie udało się zainicjować wszystkich stron. Odśwież stronę, aby spróbować ponownie.",
+	"enhanced-standard-uis-allpages-load-error": "Nie udało się wczytać stron. Odśwież stronę, aby spróbować ponownie."
 }
