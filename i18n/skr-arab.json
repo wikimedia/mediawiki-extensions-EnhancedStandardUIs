@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"enhanced-standard-uis-history-grid-header-revision-label": "دہرائی",
@@ -43,5 +44,13 @@
 	"enhanced-standard-uis-watchlist-tab-categories": "ونکیاں",
 	"enhanced-standard-uis-watchlist-tab-books": "کتاباں",
 	"enhanced-standard-uis-watchlist-empty-books": "تہاݙی پارھاتندیر وچ اڄݨ کوئی کتاب کائنی۔",
-	"enhanced-standard-uis-watchlist-main-namespace-label": "مین"
+	"enhanced-standard-uis-watchlist-main-namespace-label": "مین",
+	"enhanced-standard-uis-history-grid-header-author-label": "بدلیا ڳیا",
+	"enhanced-standard-uis-history-grid-header-hide-revision-title": "نظر ثانی لُکاؤ",
+	"enhanced-standard-uis-history-compare-tool-title": "نسخے ملاؤ",
+	"enhanced-standard-uis-filelist-dialog-page-history-label": "نسخے دی تاریخ",
+	"enhanced-standard-uis-preferences-date-label": "نمائش فارمیٹ چݨو",
+	"enhanced-standard-uis-history-grid-header-edit-type-label": "ترمیم دی ونکی",
+	"enhanced-standard-uis-history-grid-edittype-minor-label": "معمولی ترمیم",
+	"enhanced-standard-uis-history-grid-edittype-major-label": "وݙی ترمیم"
 }

@@ -146,5 +146,6 @@
 	"enhanced-standard-uis-history-grid-header-edit-type-label": "Rodzaj edycji",
 	"enhanced-standard-uis-history-grid-edittype-minor-label": "Drobna zmiana",
 	"enhanced-standard-uis-history-grid-edittype-major-label": "Znaczna zmiana",
-	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "Nie udało się usunąć „$1” z Twojej listy obserwowanych"
+	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "Nie udało się usunąć „$1” z Twojej listy obserwowanych",
+	"enhanced-standard-uis-allpages-load-error": "Nie udało się wczytać stron. Odśwież stronę, aby spróbować ponownie."
 }

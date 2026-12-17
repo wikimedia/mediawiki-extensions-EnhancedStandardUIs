@@ -146,5 +146,6 @@
 	"enhanced-standard-uis-history-grid-header-edit-type-label": "Tipo de edición",
 	"enhanced-standard-uis-history-grid-edittype-minor-label": "Edición pequena",
 	"enhanced-standard-uis-history-grid-edittype-major-label": "Edición grande",
-	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "«$1» non se puido eliminar da túa lista de vixilancia"
+	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "«$1» non se puido eliminar da túa lista de vixilancia",
+	"enhanced-standard-uis-allpages-load-error": "Non se puideron cargar as páxinas. Recarga a páxina para intentalo de novo."
 }
