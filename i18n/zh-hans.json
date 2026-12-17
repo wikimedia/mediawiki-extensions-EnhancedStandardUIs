@@ -158,5 +158,9 @@
 	"enhanced-standard-uis-watchlist-empty-tab-hint-categories": "您可以直接从[$1 所有分类列表]监视分类。",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-books": "您可以直接从[$1 所有书籍列表]监视书籍。",
 	"enhanced-standard-uis-watchlist-empty-tab-hint-namespaces": "您可以从[$1 所有页面]的命名空间列表监视命名空间。",
-	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "无法从您的监视列表移除$1"
+	"enhanced-standard-uis-watchlist-notify-unwatch-fail": "无法从您的监视列表移除$1",
+	"enhanced-standard-uis-allpages-load-error": "无法加载页面。请重新加载页面以重试。",
+	"enhanced-standard-uis-allpages-alphabetical": "按字母顺序",
+	"enhanced-standard-uis-allpages-view": "查看",
+	"enhanced-standard-uis-allpages-initialization-error": "无法初始化所有页面。请重新加载页面以重试。"
 }
